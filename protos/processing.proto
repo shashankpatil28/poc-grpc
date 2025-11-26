@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package image_processing;
+
+service Processor {
+    rpc ProcessImage (ImageRequest) returns (ImageResponse);
+}
+
+// Data Structure for the Request
+message ImageRequest {
+  string image_url = 1;
+  string resolution = 2; // e.g., "1080p"
+}
+
+// Data Structure for the Response
+message ImageResponse {
+  bool success = 1;
+  string message = 2;
+  int32 processing_time_ms = 3;
+}
